@@ -107,7 +107,7 @@ a:hover{color:var(--blue)}
 }
 
 /* Slider */
-.slider{position:relative;background:var(--navy-dark);color:#fff;overflow:hidden;width:100%;height:max(440px,min(44.8vw,calc(100vh - 132px)))}
+.slider{position:relative;background:var(--navy-dark);color:#fff;overflow:hidden;width:100%;height:max(460px,min(40vw,calc(100vh - 132px)))}
 .slide{position:absolute;inset:0;background:var(--navy-dark) var(--bg) center/cover no-repeat;opacity:0;visibility:hidden;transition:opacity .8s ease,visibility .8s}
 .slide.is-active{opacity:1;visibility:visible}
 .slide--banner{background-position:center bottom}
@@ -131,8 +131,8 @@ a:hover{color:var(--blue)}
   .slide--banner{min-height:0;aspect-ratio:2.23/1;background-size:cover;background-position:center}
   .slide--banner .slide__inner{padding:0}
   .slide--banner .slide__btns{display:none}
-  .slide__inner{padding-top:48px;padding-bottom:110px}
-  .slider__nav{bottom:56px;justify-content:center}
+  .slide__inner{padding-top:40px;padding-bottom:140px}
+  .slider__nav{bottom:62px;justify-content:center}
 }
 
 /* Başarı kriterleri */

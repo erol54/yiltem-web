@@ -191,7 +191,7 @@ def head(title, desc, page):
 <meta name="description" content="{desc}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
-<meta property="og:image" content="/assets/img/banner-1.jpg">
+<meta property="og:image" content="/assets/img/banner-2.jpg">
 <meta name="theme-color" content="#07233A">
 {alts}<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -351,19 +351,15 @@ def build():
     # ============================ ANASAYFA
     svc_tiles = ''.join(f'<a class="svc-tile" href="{P("hizmetler.html")}#{sid}"><span class="svc-tile__icon">{svg(I[ic], 28)}</span><span>{t}</span></a>' for sid, ic, t, d in svc)
     slides = f'''<section class="slider" aria-roledescription="carousel" aria-label="{T('Öne çıkanlar', 'Highlights')}">
-<div class="slide slide--banner is-active" style="--bg:url(/assets/img/banner-1.jpg)" role="group" aria-roledescription="slide" aria-label="1 / 3">
-<div class="container slide__inner"><h1 class="sr-only">{T('Yıltem Telekom – Hayatınıza Hız Katar', 'Yıltem Telekom – Speeding Up Your Life')}</h1>
-<div class="btn-row slide__btns"><a class="btn btn--light" href="{P('kurumsal.html#tarihce')}">{T('Tarihçemiz', 'Our History')} →</a><a class="btn btn--light" href="{P('hizmetler.html')}">{T('Hizmetlerimiz', 'Our Services')} →</a></div></div>
-</div>
-<div class="slide" style="--bg:url(/assets/img/banner-2.jpg)" role="group" aria-roledescription="slide" aria-label="2 / 3">
-<div class="container slide__inner"><div class="slide__text"><span class="badge">{T("1985'ten bu yana", 'Since 1985')}</span><p class="slide__title">{T('Fiber altyapıda kırk yılı aşkın tecrübe', 'Over forty years of fiber infrastructure experience')}</p><p class="slide__lead">{T('Planlamadan bakıma, telekomünikasyon altyapınızı uçtan uca kuruyoruz.', 'From planning to maintenance, we build your telecom infrastructure end to end.')}</p>
+<div class="slide is-active" style="--bg:url(/assets/img/banner-2.jpg)" role="group" aria-roledescription="slide" aria-label="1 / 2">
+<div class="container slide__inner"><div class="slide__text"><span class="badge">{T("1985'ten bu yana", 'Since 1985')}</span><h1 class="slide__title">{T('Fiber altyapıda kırk yılı aşkın tecrübe', 'Over forty years of fiber infrastructure experience')}</h1><p class="slide__lead">{T('Planlamadan bakıma, telekomünikasyon altyapınızı uçtan uca kuruyoruz.', 'From planning to maintenance, we build your telecom infrastructure end to end.')}</p>
 <div class="btn-row"><a class="btn btn--primary" href="{P('hizmetler.html')}">{T('Hizmetlerimiz', 'Our Services')}</a><a class="btn btn--ghost" href="{P('iletisim.html')}">{T('Teklif İsteyin', 'Request a Quote')}</a></div></div></div>
 </div>
-<div class="slide" style="--bg:url(/assets/img/banner-3.jpg)" role="group" aria-roledescription="slide" aria-label="3 / 3">
+<div class="slide" style="--bg:url(/assets/img/banner-3.jpg)" role="group" aria-roledescription="slide" aria-label="2 / 2">
 <div class="container slide__inner"><div class="slide__text"><span class="badge">{T('Güçlü ve güvenilir iş ortağınız', 'Your strong and reliable partner')}</span><p class="slide__title">{T("Türkiye'nin her yerindeyiz", 'We are everywhere in Turkey')}</p><p class="slide__lead">{T('Marmara, Karadeniz ve Ege bölgelerinde devam eden proje sahalarımızla yanınızdayız.', 'With ongoing project sites across the Marmara, Black Sea and Aegean regions.')}</p>
 <div class="btn-row"><a class="btn btn--primary" href="{P('e-katalog.html')}">E-{T('Kataloğu İnceleyin', 'Catalogue')}</a><a class="btn btn--ghost" href="{P('kurumsal.html')}">{T('Kurumsal', 'Corporate')}</a></div></div></div>
 </div>
-<div class="slider__nav container"><button class="slider__arrow" type="button" data-dir="-1" aria-label="{T('Önceki', 'Previous')}">{svg(I["left"], 22, 2)}</button><div class="slider__dots"><button type="button" aria-label="1" aria-current="true"></button><button type="button" aria-label="2"></button><button type="button" aria-label="3"></button></div><button class="slider__arrow" type="button" data-dir="1" aria-label="{T('Sonraki', 'Next')}">{svg(I["right"], 22, 2)}</button></div>
+<div class="slider__nav container"><button class="slider__arrow" type="button" data-dir="-1" aria-label="{T('Önceki', 'Previous')}">{svg(I["left"], 22, 2)}</button><div class="slider__dots"><button type="button" aria-label="1" aria-current="true"></button><button type="button" aria-label="2"></button></div><button class="slider__arrow" type="button" data-dir="1" aria-label="{T('Sonraki', 'Next')}">{svg(I["right"], 22, 2)}</button></div>
 </section>
 '''
     write('index.html', head(T('Yıltem Telekom – Hayatınıza Hız Katar', 'Yıltem Telekom – Speeding Up Your Life'),
