@@ -286,7 +286,7 @@ write('galeri.html', head('Foto Galeri – Yıltem Telekom', 'Sahadaki ekiplerim
 write('blog.html', head('Blog – Yıltem Telekom', 'Fiber optik ve telekomünikasyon altyapısı üzerine yazılar.') + header('blog') +
       page_hero('Blog', 'Blog', 'Fiber optik ve telekomünikasyon altyapısı üzerine yazılar.') + '''
 <section class="section" style="padding-top:72px"><div class="container stack" style="gap:32px">
-<a class="post-card" href="/blog/fiber-nedir.html"><img src="/assets/img/fiber-yakin.jpg" alt="Yakından fiber optik lifler" loading="lazy"><div><span class="meta">20 Ağustos 2024 · Fiber Optik</span><h2 class="h2" style="font-size:32px">Fiber Nedir? Neden Önemlidir?</h2><p>Fiber, veriyi optik kablolar üzerinden ışıkla taşıyan yüksek hızlı bir internet teknolojisidir. Bakır kablolara göre neden daha hızlı ve güvenilir olduğunu anlatıyoruz.</p><span class="link-arrow" style="color:var(--orange-text)">Yazıyı okuyun →</span></div></a>
+<a class="post-card" href="/blog/fiber-nedir.html"><img src="/assets/img/fiber-yakin.jpg" alt="Yakından fiber optik lifler" loading="lazy"><div><span class="meta">20 Ağustos 2024 · Fiber Optik</span><h2 class="h2" style="font-size:32px">Fiber Nedir? Neden Önemlidir?</h2><p>Fiber, veriyi optik kablolar üzerinden ışıkla taşıyan yüksek hızlı bir internet teknolojisidir. Bakır kablolara göre neden daha hızlı ve güvenilir olduğunu anlatıyoruz.</p><span class="link-arrow" style="color:var(--blue)">Yazıyı okuyun →</span></div></a>
 </div></section>
 ''' + FOOTER)
 
