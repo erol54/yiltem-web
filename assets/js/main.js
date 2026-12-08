@@ -70,10 +70,10 @@
     var boxImg = box.querySelector('img');
     var closeBtn = box.querySelector('button');
     var last = null;
-    document.querySelectorAll('.gallery button').forEach(function (b) {
+    document.querySelectorAll('.gallery button, .cert__btn').forEach(function (b) {
       b.addEventListener('click', function () {
         var img = b.querySelector('img');
-        boxImg.src = img.src; boxImg.alt = img.alt; last = b;
+        boxImg.src = b.dataset.full || img.src; boxImg.alt = img.alt; last = b;
         box.classList.add('is-open'); closeBtn.focus();
       });
     });
