@@ -8,6 +8,23 @@ NAV = [('index', 'Anasayfa', 'index.html'), ('kurumsal', 'Kurumsal', 'kurumsal.h
 
 CHECK = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>'
 
+ICONS = [
+    '<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/>',
+    '<path d="M12 3v18M7 6h10M8 10h8"/><path d="M3 21h18"/><path d="M7 6c-2 3-2 6 0 9M17 6c2 3 2 6 0 9"/>',
+    '<path d="M4 7h13l-3-3M20 17H7l3 3"/>',
+    '<path d="M3 12h4l2-6 4 12 2-6h6"/>',
+    '<path d="M3 11 12 4l9 7v9H3z"/><path d="M9 20v-5h6v5"/>',
+    '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
+    '<path d="M3 7h18"/><path d="M4 15h11l3-2-3-2H4z"/>',
+    '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.8-.6-.6-2.8z"/>',
+    '<circle cx="12" cy="12" r="2"/><path d="M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8"/>',
+]
+
+
+def icon(i, size=40):
+    return f'<svg width="{size}" height="{size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONS[i]}</svg>'
+
+
 SERVICES = [
     ('Planlama, Projelendirme ve Geçiş Hakları', 'Şebeke altyapısını ihtiyaca göre planlıyor ve projelendiriyor; geçiş hakkı izinlerini ilgili kurumlarla yönetiyoruz.', 'saha-cadde.jpg'),
     ('Yeraltı ve Havai Fiber Optik Kablo Tesisi', 'Yeraltı ve havai güzergâhlarda fiber optik kabloyu seriyor, tesis ediyor ve mevcut ağa entegre ediyoruz.', 'kanal-kablo.jpg'),
@@ -50,7 +67,7 @@ def head(title, desc, depth=''):
 <meta name="description" content="{desc}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
-<meta property="og:image" content="/assets/img/hero.jpg">
+<meta property="og:image" content="/assets/img/fiber-mavi.jpg">
 <meta name="theme-color" content="#1A385A">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -123,7 +140,7 @@ def write(name, html):
 
 
 # ---------- Anasayfa ----------
-svc_cards = ''.join(f'''<article class="card"><div class="card__body"><div class="num-badge">{i+1:02d}</div><h3>{t}</h3><p>{d}</p></div></article>''' for i, (t, d, _) in enumerate(SERVICES))
+svc_cards = ''.join(f'''<article class="card"><div class="card__body"><div class="row-icon"><div class="num-badge">{icon(i, 26)}</div><span class="card__no">{i+1:02d}</span></div><h3>{t}</h3><p>{d}</p></div></article>''' for i, (t, d, _) in enumerate(SERVICES))
 home_gal = ''.join(f'<img class="rounded-img" src="/assets/img/{f}" alt="{a}" loading="lazy" style="aspect-ratio:4/3">' for f, _, _, a in [GALLERY[1], GALLERY[13], GALLERY[2], GALLERY[15]])
 write('index.html', head('Yıltem Telekom – Hayatınıza Hız Katar', "1985'ten beri Kocaeli merkezli fiber optik altyapı, kablo tesisi, ek, OTDR test ve bakım hizmetleri.") + header('index') + f'''
 <section class="hero">
@@ -153,7 +170,7 @@ write('index.html', head('Yıltem Telekom – Hayatınıza Hız Katar', "1985'te
 </ol>
 <a class="link-arrow" href="/kurumsal.html">Hakkımızda daha fazlası →</a>
 </div>
-<img class="rounded-img" src="/assets/img/saha-sokak.jpg" alt="Yıltem Telekom ekibi sokakta altyapı çalışmasında" loading="lazy" style="aspect-ratio:4/5">
+<img class="rounded-img" src="/assets/img/ag-grafik.svg" alt="" loading="lazy" style="aspect-ratio:1/1">
 </div></section>
 
 <section class="section section--soft"><div class="container stack" style="gap:48px">
@@ -179,7 +196,7 @@ goals = ['Çevre ve iş sağlığı risklerini analiz ederek kaynağında önlem
          'Doğal kaynakları verimli kullanmak, geri dönüşümü desteklemek', 'Politikalarımızı düzenli olarak gözden geçirmek']
 goal_li = ''.join(f'<li>{CHECK}<span>{g}</span></li>' for g in goals)
 write('kurumsal.html', head('Kurumsal – Yıltem Telekom', "Yıltem Telekom'un hikâyesi, hedefleri, vizyonu ve misyonu.") + header('kurumsal') +
-      page_hero('Kurumsal', 'Kurumsal', "1985'ten bu yana Kocaeli merkezli, Türkiye genelinde telekomünikasyon altyapısı kuruyoruz.", 'dunya-gece.jpg',
+      page_hero('Kurumsal', 'Kurumsal', "1985'ten bu yana Kocaeli merkezli, Türkiye genelinde telekomünikasyon altyapısı kuruyoruz.", None,
                 '\n<div class="chips"><a href="#hakkimizda">Hakkımızda</a><a href="#hedefler">Hedeflerimiz</a><a href="#vizyon">Vizyon ve Misyon</a></div>') + f'''
 <section id="hakkimizda" class="section"><div class="container split" style="align-items:flex-start">
 <div class="stack">
@@ -188,7 +205,16 @@ write('kurumsal.html', head('Kurumsal – Yıltem Telekom', "Yıltem Telekom'un 
 <p class="lead">2009'dan bu yana Superonline, Vodafone ve diğer GSM operatörlerinin şehir içi ve şehirlerarası fiber ağ projelerinde yer alıyoruz. Altyapı tesisi, kablo çekimi, ek, OTDR testi, sonlandırma ve bakım-onarım işlerini kendi ekibimiz ve makine parkurumuzla yürütüyoruz.</p>
 <p class="lead">Makine parkurumuzu ve işçiliğimizi sürekli yeniliyor; eğitim ve iç denetimlerle projeleri zamanında ve taahhüt edilen kalitede teslim ediyoruz.</p>
 </div>
-<img class="rounded-img" src="/assets/img/kanal-ekskavator.jpg" alt="Ekskavatör ile fiber kablo kanalı kazısı" loading="lazy" style="aspect-ratio:4/5">
+<div class="fact-panel">
+<span class="fact-panel__label">Kuruluş</span>
+<strong class="fact-panel__big">1985</strong>
+<p>Kocaeli'den Türkiye geneline telekomünikasyon altyapısı.</p>
+<dl>
+<div><dt>40+ yıl</dt><dd>Sektör deneyimi</dd></div>
+<div><dt>9</dt><dd>Uzmanlık alanı</dd></div>
+<div><dt>3 ISO</dt><dd>Yönetim sistemi belgesi</dd></div>
+</dl>
+</div>
 </div></section>
 
 <section class="section section--soft"><div class="container stack" style="gap:32px">
@@ -215,13 +241,13 @@ write('kurumsal.html', head('Kurumsal – Yıltem Telekom', "Yıltem Telekom'un 
 ''' + cta('Altyapı projeniz için birlikte çalışalım.', 'Keşiften teslime tek ekip.', top=True) + FOOTER)
 
 # ---------- Hizmetler ----------
-svc_img_cards = ''.join(f'''<article class="card" id="hizmet-{i+1}"><img class="card__img" src="/assets/img/{img}" alt="{t}" loading="lazy"><div class="card__body"><span class="card__no">{i+1:02d}</span><h3>{t}</h3><p>{d}</p><a class="link-arrow" href="/iletisim.html">Teklif isteyin →</a></div></article>''' for i, (t, d, img) in enumerate(SERVICES))
+svc_img_cards = ''.join(f'''<article class="card" id="hizmet-{i+1}"><div class="card__art"><span>{icon(i)}</span></div><div class="card__body"><span class="card__no">{i+1:02d}</span><h3>{t}</h3><p>{d}</p><a class="link-arrow" href="/iletisim.html">Teklif isteyin →</a></div></article>''' for i, (t, d, img) in enumerate(SERVICES))
 steps = [('Keşif ve survey', 'Saha incelemesi ve güzergâh tespiti.'), ('Proje ve izinler', 'Projelendirme ve geçiş hakkı süreçleri.'),
          ('Uygulama', 'Yeraltı, havai ve yatay sondaj ile tesis.'), ('Test ve teslim', 'Ek, sonlandırma ve OTDR ölçümleri.'),
          ('Bakım ve onarım', 'Altyapının düzenli bakımı ve arıza onarımı.')]
 steps_li = ''.join(f'<li><span class="dot">{i+1}</span><h3>{t}</h3><p>{d}</p></li>' for i, (t, d) in enumerate(steps))
 write('hizmetler.html', head('Hizmetlerimiz – Yıltem Telekom', 'Planlama, fiber optik kablo tesisi, ek ve OTDR test, yatay sondaj, bakım ve onarım hizmetleri.') + header('hizmetler') +
-      page_hero('Hizmetlerimiz', 'Hizmetlerimiz', 'Telekomünikasyon altyapısının planlamasından son kullanıcıya bağlantısına, test ve bakımına kadar 9 uzmanlık alanında hizmet veriyoruz.', 'kanal-kablo.jpg') + f'''
+      page_hero('Hizmetlerimiz', 'Hizmetlerimiz', 'Telekomünikasyon altyapısının planlamasından son kullanıcıya bağlantısına, test ve bakımına kadar 9 uzmanlık alanında hizmet veriyoruz.') + f'''
 <section class="section"><div class="container grid">{svc_img_cards}</div></section>
 <section class="section section--soft"><div class="container stack" style="gap:36px">
 <div style="max-width:640px"><span class="eyebrow">Nasıl çalışıyoruz</span><h2 class="h2">Keşiften bakıma tek ekip.</h2></div>
@@ -235,7 +261,7 @@ certs = [('ISO 9001', 'Kalite Yönetim Sistemi', 'Projelerin standartlara uygun 
          ('ISO 45001', 'İş Sağlığı ve Güvenliği Yönetim Sistemi', 'Saha risklerinin kaynağında önlenmesi ve güvenli çalışma.')]
 cert_cards = ''.join(f'''<article class="card"><div class="cert__img"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="m9 13.5-1.5 7.5 4.5-2.5 4.5 2.5L15 13.5"/></svg>{c} belgesi</div><div class="card__body"><span class="cert__code">{c}</span><h3>{t}</h3><p>{d}</p></div></article>''' for c, t, d in certs)
 write('sertifikalar.html', head('Sertifikalarımız – Yıltem Telekom', 'ISO 9001, ISO 14001 ve ISO 45001 yönetim sistemi belgelerimiz.') + header('sertifikalar') +
-      page_hero('Sertifikalarımız', 'Sertifikalarımız', 'Kalite, çevre ile iş sağlığı ve güvenliği yönetim sistemlerimiz uluslararası standartlarla belgelidir.', 'fiber-mavi.jpg') + f'''
+      page_hero('Sertifikalarımız', 'Sertifikalarımız', 'Kalite, çevre ile iş sağlığı ve güvenliği yönetim sistemlerimiz uluslararası standartlarla belgelidir.') + f'''
 <section class="section"><div class="container grid">{cert_cards}</div></section>
 <section class="section section--soft"><div class="container split">
 <div class="stack"><h2 class="h2">Belgeler sürekli iyileştirmenin parçası.</h2><p class="lead">Eğitim ihtiyaçlarını düzenli olarak belirliyor, iç denetimler yapıyor ve politikalarımızı periyodik olarak gözden geçiriyoruz.</p></div>
@@ -248,7 +274,7 @@ cats = [('tumu', 'Tümü'), ('kazi', 'Kazı ve tesis'), ('menhol', 'Menhol ve sa
 filters = ''.join(f'<button type="button" data-filter="{k}" aria-pressed="{"true" if k == "tumu" else "false"}">{l}</button>' for k, l in cats)
 figs = ''.join(f'<figure data-cat="{c}"><button type="button" aria-label="Büyüt: {a}"><img src="/assets/img/{f}" alt="{a}" loading="lazy"></button><figcaption>{cl}</figcaption></figure>' for f, c, cl, a in GALLERY)
 write('galeri.html', head('Foto Galeri – Yıltem Telekom', 'Sahadaki ekiplerimizden ve projelerimizden fotoğraflar.') + header('galeri') +
-      page_hero('Foto Galeri', 'Foto Galeri', 'Sahadaki ekiplerimizden ve tamamladığımız projelerden kareler.', 'saha-cadde.jpg') + f'''
+      page_hero('Foto Galeri', 'Foto Galeri', 'Sahadaki ekiplerimizden ve tamamladığımız projelerden kareler.') + f'''
 <section class="section" style="padding-top:64px"><div class="container stack" style="gap:28px">
 <div class="filters" role="group" aria-label="Kategori filtresi">{filters}</div>
 <div class="gallery">{figs}</div>
