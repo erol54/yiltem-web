@@ -263,7 +263,7 @@ def footer():
 <footer class="site-footer">
 <div class="container">
 <div class="footer-grid">
-<div><img class="footer-logo" src="/assets/img/logo-beyaz.svg" alt="Yıltem Telekom" width="158" height="52"><p>{T("1985'ten bu güne telekomünikasyon sektörünün öncü şirketleri arasındayız.", 'Among the pioneering companies of the telecommunications sector since 1985.')}</p>
+<div><img class="footer-logo" src="/assets/img/logo.svg" alt="Yıltem Telekom" width="188" height="62"><p>{T("1985'ten bu güne telekomünikasyon sektörünün öncü şirketleri arasındayız.", 'Among the pioneering companies of the telecommunications sector since 1985.')}</p>
 <div class="social social--footer"><a href="{FB}" aria-label="Facebook" rel="noopener">{FB_ICON}</a><a href="{IG}" aria-label="Instagram" rel="noopener">{IG_ICON}</a></div></div>
 <div><h3>{T('Kurumsal', 'Corporate')}</h3><a href="{P('kurumsal.html#hakkimizda')}">{T('Hakkımızda', 'About Us')}</a><a href="{P('kurumsal.html#tarihce')}">{T('Tarihçemiz', 'Our History')}</a><a href="{P('kurumsal.html#misyon')}">{T('Misyon ve Vizyon', 'Mission and Vision')}</a><a href="{P('sertifikalar.html')}">{T('Sertifikalarımız', 'Certificates')}</a></div>
 <div><h3>{T('Keşfedin', 'Explore')}</h3><a href="{P('hizmetler.html')}">{T('Hizmetlerimiz', 'Services')}</a><a href="{P('galeri.html')}">{T('Foto Galeri', 'Photo Gallery')}</a><a href="{P('blog.html')}">Blog</a><a href="{P('e-katalog.html')}">E-{T('Katalog', 'Catalogue')}</a></div>

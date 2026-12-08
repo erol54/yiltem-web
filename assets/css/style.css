@@ -348,19 +348,21 @@ a:hover{color:var(--blue)}
 .article .crumbs,.article .crumbs a{color:var(--muted)}
 
 /* Alt bilgi */
-.site-footer{background:var(--navy-dark);color:#A9B8CC;font-size:15px}
+.site-footer{position:relative;background:#fff;color:var(--muted);font-size:15px;border-top:1px solid var(--line);box-shadow:0 -14px 40px rgba(7,35,58,.09);z-index:1}
 .site-footer .container{padding-top:64px;padding-bottom:28px;display:flex;flex-direction:column;gap:40px}
 .footer-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.4fr;gap:32px}
-.footer-grid h3{font-family:Inter,sans-serif;font-size:15px;font-weight:600;color:#fff;margin-bottom:8px}
-.footer-grid a{display:flex;align-items:center;gap:8px;color:#A9B8CC;text-decoration:none;padding:6px 0}
-.footer-grid a:hover{color:#fff}
+.footer-grid h3{font-family:var(--head);font-size:14px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--navy);margin-bottom:10px}
+.footer-grid a{display:flex;align-items:center;gap:8px;color:var(--body);text-decoration:none;padding:6px 0}
+.footer-grid a:hover{color:var(--blue)}
 .footer-logo{height:62px;width:auto;margin-bottom:14px}
-.footer-contact p{display:flex;gap:8px;align-items:flex-start;line-height:1.55;margin-bottom:6px}
-.footer-contact svg{flex:none;margin-top:3px;color:var(--blue-light)}
+.footer-contact p{display:flex;gap:8px;align-items:flex-start;line-height:1.55;margin-bottom:6px;color:var(--body)}
+.footer-contact svg{flex:none;margin-top:3px;color:var(--blue)}
 .social--footer{margin-top:16px;gap:8px}
-.social--footer a{color:#C9D3E0;width:38px;height:38px;border:1px solid rgba(255,255,255,.2);display:inline-flex;justify-content:center;border-radius:8px;padding:0}
-.footer-bottom{border-top:1px solid rgba(255,255,255,.12);padding-top:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px}
-.footer-bottom a{color:#C9D3E0;text-decoration:none}
+.social--footer a{color:var(--navy);width:40px;height:40px;border:1px solid var(--line);display:inline-flex;justify-content:center;border-radius:10px;padding:0;background:#fff;box-shadow:0 4px 12px rgba(7,35,58,.08)}
+.social--footer a:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+.footer-bottom{border-top:1px solid var(--line);padding-top:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px;color:var(--muted)}
+.footer-bottom a{color:var(--body);text-decoration:none}
+.footer-bottom a:hover{color:var(--blue)}
 @media (max-width:900px){.footer-grid{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.footer-grid{grid-template-columns:1fr}}
 
