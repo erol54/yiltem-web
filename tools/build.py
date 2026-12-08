@@ -316,7 +316,7 @@ def map_block():
     bubbles = ''.join(f'<li class="bubble bubble--{s} bubble--{pos}" style="left:{x}%;top:{y}%"><span class="bubble__dot" aria-hidden="true"></span><span class="bubble__label"><strong>{fmt.format(p)}</strong>{n}</span></li>'
                       for p, n, x, y, s, pos in regions())
     return f'''<section class="section map-section"><div class="container">
-<div class="map-head"><span class="eyebrow">{T('Güncel devam eden proje sahaları', 'Current ongoing project sites')}</span><h2 class="h2 h-wide">{T("Türkiye'nin her yerindeyiz", 'We are everywhere in Turkey')}</h2></div>
+<div class="map-head"><h2 class="h2 h-wide">{T('Güncel devam eden projeler', 'Current ongoing projects', 'Aktuell laufende Projekte')}</h2></div>
 <div class="map"><img src="/assets/img/harita.png" alt="{T('Türkiye haritası üzerinde proje bölgeleri', 'Map of Turkey showing project regions')}" width="1600" height="689" loading="lazy"><ul class="bubbles">{bubbles}</ul></div>
 </div></section>
 '''
