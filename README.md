@@ -21,11 +21,12 @@ python3 tools/build.py
 
 Bu komut tüm `.html` dosyalarını yeniden yazar. HTML dosyalarını doğrudan da düzenleyebilirsiniz, ama o zaman betiği bir daha çalıştırmayın ya da aynı değişikliği betiğe de işleyin.
 
-## Yayın (Cloudflare Pages)
+## Yayın (Cloudflare)
 
-- Framework preset: **None**
+Site Cloudflare Workers üzerinde statik varlık (static assets) olarak yayınlanır. Ayarlar `wrangler.jsonc` dosyasında; yayına girmeyecek dosyalar `.assetsignore` içinde.
+
 - Build command: boş
-- Build output directory: `/`
+- Deploy command: `npx wrangler deploy`
 
 `main` dalına yapılan her push siteyi otomatik olarak yeniden yayınlar.
 
