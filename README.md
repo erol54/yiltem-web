@@ -4,16 +4,19 @@ yiltemtelekom.com için statik web sitesi. Herhangi bir derleme adımı yok: dü
 
 ## Yapı
 
-- `index.html`, `kurumsal.html`, `hizmetler.html`, `sertifikalar.html`, `galeri.html`, `blog.html`, `blog/fiber-nedir.html`, `iletisim.html`, `404.html`: sayfalar
+- `index.html`, `kurumsal.html`, `hizmetler.html`, `sertifikalar.html`, `galeri.html`, `blog.html`, `blog/fiber-nedir.html`, `e-katalog.html`, `iletisim.html`, `404.html`: Türkçe sayfalar
+- `en/`, `de/`: aynı sayfaların İngilizce ve Almanca sürümleri
+- `assets/katalog/`: dijital katalog sayfa görselleri (tr, en, de) ve indirilebilir PDF'ler
 - `assets/css/style.css`: tüm stiller (marka renkleri en üstteki `:root` içinde)
 - `assets/js/main.js`: mobil menü, galeri filtresi ve büyütme, teklif formu
 - `assets/img/`: logo, favicon ve fotoğraflar
 - `_redirects`: eski WordPress adreslerini yeni sayfalara yönlendirir (Cloudflare Pages)
-- `tools/build.py`: sayfaları ortak üst menü ve alt bilgiyle yeniden üretir
+- `tools/build.py`: tüm dillerdeki sayfaları ortak üst menü ve alt bilgiyle yeniden üretir
+- `tools/de.json`: Almanca çeviriler (İngilizce metin → Almanca)
 
 ## Düzenleme
 
-Metinleri değiştirmek için `tools/build.py` dosyasını düzenleyip çalıştırın:
+Metinler `tools/build.py` içinde `T('Türkçe', 'English')` biçimindedir; Almancası `tools/de.json` dosyasındadır. Bir İngilizce metni değiştirirseniz Almanca karşılığını da `de.json`'a ekleyin (eksik olanlar çalıştırınca `tools/de-missing.json` dosyasına yazılır). Ardından:
 
 ```
 python3 tools/build.py
@@ -33,4 +36,5 @@ Site Cloudflare Workers üzerinde statik varlık (static assets) olarak yayınla
 ## Açık işler
 
 - Sertifika görselleri (ISO 9001, 14001, 45001) eklenecek
+- Almanca ve İngilizce metinler bir ana dil konuşanına okutulmalı
 - Teklif formu şimdilik e-posta taslağı açıyor; istenirse Cloudflare Pages Functions ile doğrudan gönderim eklenebilir
