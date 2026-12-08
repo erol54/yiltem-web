@@ -249,7 +249,7 @@ def header(active, page):
 </div></div>
 <header class="site-header">
 <div class="container">
-<a class="logo" href="{P('index.html')}" aria-label="{T('Yıltem Telekom anasayfa', 'Yıltem Telekom home')}"><img src="/assets/img/logo.svg" alt="Yıltem Telekom" width="146" height="48"></a>
+<a class="logo" href="{P('index.html')}" aria-label="{T('Yıltem Telekom anasayfa', 'Yıltem Telekom home')}"><img src="/assets/img/logo.svg" alt="Yıltem Telekom" width="200" height="66"></a>
 <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="{T('Menüyü aç', 'Open menu')}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 <nav id="site-nav" class="nav" aria-label="{T('Ana menü', 'Main menu')}"><ul class="menu">{items}</ul><a class="btn btn--navy nav-cta" href="{P('e-katalog.html')}"{' aria-current="page"' if active == 'e-katalog' else ''}>{svg(I["book"], 18, 2)}E-{T('Katalog', 'Catalogue')}</a></nav>
 </div>
